@@ -1,0 +1,549 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+
+<meta charset="UTF-8">
+<title>EduAdmin Dashboard</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+
+
+<body class="bg-slate-100">
+
+<div class="flex min-h-screen relative">
+
+<!-- SIDEBAR -->
+
+<aside id="sidebar"
+class="w-64 bg-slate-800 text-white flex flex-col
+fixed lg:static inset-y-0 left-0 z-40
+transform -translate-x-full lg:translate-x-0
+transition-transform duration-300">
+
+<div class="p-6 text-xl font-bold border-b border-slate-700">
+🎓 Data_Siswa
+</div>
+
+<nav class="flex-1 p-4 space-y-2 text-sm">
+
+<a class="flex items-center gap-2 px-4 py-2 rounded bg-slate-700">
+Dashboard
+</a>
+
+<a class="flex items-center gap-2 px-4 py-2 rounded hover:bg-slate-700">
+Data Siswa
+</a>
+
+<a class="flex items-center gap-2 px-4 py-2 rounded hover:bg-slate-700">
+Mata Pelajaran
+</a>
+
+<a class="flex items-center gap-2 px-4 py-2 rounded hover:bg-slate-700">
+Analisis Nilai
+</a>
+
+<a class="flex items-center gap-2 px-4 py-2 rounded hover:bg-slate-700">
+Peringkat
+</a>
+
+<a class="flex items-center gap-2 px-4 py-2 rounded hover:bg-slate-700">
+Jadwal
+</a>
+
+<a class="flex items-center gap-2 px-4 py-2 rounded hover:bg-slate-700">
+Pengaturan
+</a>
+
+</nav>
+
+</aside>
+
+<div id="overlay"
+class="fixed inset-0 bg-black/40 hidden z-30 lg:hidden"></div>
+
+<!-- MAIN CONTENT -->
+
+<main class="flex-1 p-8 overflow-y-auto">
+
+<!-- HEADER DASHBOARD -->
+
+<div class="bg-white rounded-xl shadow-sm p-5 mb-6 flex justify-between items-center">
+
+    <!-- LEFT SIDE -->
+
+    <div>
+        <button id="toggleSidebar"
+            class="lg:hidden mr-3 p-2 rounded-lg hover:bg-slate-200">
+
+            <!-- ICON HAMBURGER -->
+            <svg xmlns="http://www.w3.org/2000/svg"
+                class="w-6 h-6"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor">
+
+                <path stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M4 6h16M4 12h16M4 18h16"/>
+
+            </svg>
+
+        </button>
+
+        <h1 class="text-xl font-semibold text-slate-800">
+            Dashboard Admin
+        </h1>
+
+        <p class="text-sm text-slate-500">
+            Kelola data dan nilai siswa dengan mudah
+        </p>
+    </div>
+
+
+    <!-- RIGHT SIDE -->
+
+    <div class="flex items-center gap-4">
+
+        <!-- NOTIFICATION -->
+
+        <div class="relative">
+
+            <!-- Bell icon -->
+            <div class="w-10 h-10 flex items-center justify-center rounded-lg bg-slate-100 text-slate-600">
+                
+                <!-- ICON -->
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5"
+                fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M15 17h5l-1.405-1.405C18.79 15.21 18 13.11 18 11V8a6 6 0 10-12 0v3c0 2.11-.79 4.21-1.595 4.595L3 17h5m4 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+                </svg>
+
+            </div>
+
+            <!-- NOTIFICATION BADGE -->
+
+            <span class="absolute -top-1 -right-1 bg-red-500 text-white text-xs px-1.5 py-0.5 rounded-full">
+                3
+            </span>
+
+        </div>
+
+
+        <!-- ADMIN PROFILE -->
+
+        <div class="flex items-center gap-3">
+
+            <!-- Avatar -->
+
+            <div class="w-10 h-10 bg-indigo-500 text-white flex items-center justify-center rounded-lg font-semibold">
+                AD
+            </div>
+
+            <!-- Name -->
+
+            <div class="text-sm">
+
+                <p class="font-semibold text-slate-800">
+                    Admin
+                </p>
+
+                <p class="text-slate-500 text-xs">
+                    Super Admin
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- STATISTIK CARD -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+    
+    <!-- TOTAL SISWA -->
+    <div class="bg-white rounded-xl shadow-sm p-5 flex justify-between items-center">
+        <div>
+            <p class="text-sm text-slate-500">Total Siswa</p>
+            <p id="totalSiswa" class="text-2xl font-bold text-slate-800">0</p>
+        </div>
+
+        <div class="bg-blue-100 text-blue-600 p-3 rounded-lg">
+
+            <!-- ICON USERS -->
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                stroke-width="2" stroke="currentColor" class="w-6 h-6">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M17 20h5v-1a4 4 0 00-5-3.87M9 20H4v-1a4 4 0 015-3.87m0 0a4 4 0 10-4-4
+                        4 4 0 004 4zm6-4a4 4 0 10-4-4 4 4 0 004 4z"/>
+            </svg>
+
+        </div>
+
+    </div>
+
+    <!-- RATA-RATA KELAS -->
+
+    <div class="bg-white rounded-xl shadow-sm p-5 flex justify-between items-center">
+
+        <div>
+            <p class="text-sm text-slate-500">Rata-rata Kelas</p>
+            <p id="rataKelas" class="text-2xl font-bold text-slate-800">0</p>
+        </div>
+
+        <div class="bg-blue-100 text-blue-600 p-3 rounded-lg">
+
+            <!-- ICON CHART -->
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                stroke-width="2" stroke="currentColor" class="w-6 h-6">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M3 3v18h18M7 14l4-4 4 4 5-5"/>
+            </svg>
+
+        </div>
+
+    </div>
+
+    <!-- NILAI TERTINGGI -->
+
+    <div class="bg-white rounded-xl shadow-sm p-5 flex justify-between items-center">
+
+        <div>
+            <p class="text-sm text-slate-500">Nilai Tertinggi</p>
+            <p id="nilaiTertinggi" class="text-2xl font-bold text-slate-800">0</p>
+        </div>
+
+        <div class="bg-blue-100 text-blue-600 p-3 rounded-lg">
+
+            <!-- ICON TROPHY -->
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                stroke-width="2" stroke="currentColor" class="w-6 h-6">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M8 21h8M12 17v4m4-10V5a4 4 0 10-8 0v6m8 0a4 4 0 004-4V5h-4m-8 6a4 4 0 01-4-4V5h4"/>
+            </svg>
+        </div>
+    </div>
+
+
+
+<!-- NILAI TERENDAH -->
+
+    <div class="bg-white rounded-xl shadow-sm p-5 flex justify-between items-center">
+        <div>
+            <p class="text-sm text-slate-500">Nilai Terendah</p>    
+            <p id="nilaiTerendah" class="text-2xl font-bold text-slate-800">0</p>
+        </div>
+        
+        <div class="bg-blue-100 text-blue-600 p-3 rounded-lg">
+
+            <!-- ICON ARROW DOWN -->
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                stroke-width="2" stroke="currentColor" class="w-6 h-6">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+            </svg>
+        </div>
+    </div>
+
+</div>
+
+
+
+<!-- FORM TAMBAH DATA SISWA -->
+
+<div class="bg-white rounded-xl shadow-sm mb-8">
+
+    <!-- HEADER FORM -->
+    <div class="flex items-center gap-2 px-5 py-3 border-b text-slate-700 font-medium text-sm">
+
+        <!-- ICON -->
+        <svg xmlns="http://www.w3.org/2000/svg"
+            class="w-5 h-5 text-blue-500"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor">
+            <path stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M18 9v3m0 0v3m0-3h3m-3 0h-3M9 14a4 4 0 10-4-4 4 4 0 004 4zm6 6H3a6 6 0 0112 0z"/>
+        </svg>
+        <span>Tambah Data Siswa</span>
+
+    </div>
+
+
+    <!-- FORM INPUT -->
+<form id="formSiswa" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 p-5">
+
+        <!-- NAMA LENGKAP -->
+        <div class="flex flex-col flex-1">
+            <label class="text-xs text-slate-500 mb-1">
+                NAMA LENGKAP
+            </label>
+            <input
+                id="nama"
+                type="text"
+                placeholder="Contoh: Budi Santoso"
+                class="border rounded-lg p-2 text-sm">
+            <p id="errorNama" class="text-red-500 text-xs mt-1"></p>
+        </div>
+
+
+        <!-- NILAI MATEMATIKA -->
+        <div class="flex flex-col w-40">
+            <label class="text-xs text-slate-500 mb-1">
+                MATEMATIKA
+            </label>
+            <input
+                id="mtk"
+                type="number"
+                placeholder="0-100"
+                class="border rounded-lg p-2 text-sm">
+            <p id="errorMtk" class="text-red-500 text-xs mt-1"></p>
+        </div>
+
+
+        <!-- NILAI IPA -->
+        <div class="flex flex-col w-40">
+            <label class="text-xs text-slate-500 mb-1">
+                IPA
+            </label>
+            <input
+                id="ipa"
+                type="number"
+                placeholder="0-100"
+                class="border rounded-lg p-2 text-sm">
+            <p id="errorIpa" class="text-red-500 text-xs mt-1"></p>
+        </div>
+
+
+        <!-- NILAI BAHASA INGGRIS -->
+        <div class="flex flex-col w-40">
+            <label class="text-xs text-slate-500 mb-1">
+                B. INGGRIS
+            </label>
+            <input
+                id="inggris"
+                type="number"
+                placeholder="0-100"
+                class="border rounded-lg p-2 text-sm">
+
+            <p id="errorInggris" class="text-red-500 text-xs mt-1"></p>
+        </div>
+
+
+        <!-- BUTTON --> 
+        <div class="self-end relative -top-1">
+            <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-4 h-9 rounded-lg flex items-center gap-2 text-sm whitespace-nowrap" >
+                <!-- ICON SAVE -->
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 20 20" stroke="currentColor" > 
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /> 
+                </svg> 
+                Simpan 
+            </button>
+        
+        
+        </div>
+    </form>
+</div>
+
+<!-- DATA SISWA & PERINGKAT -->
+
+<div class="bg-white rounded-xl shadow-sm mb-10">
+
+    <!-- HEADER -->
+    <div class="flex justify-between items-center px-5 py-4 border-b">
+
+        <h2 class="font-semibold text-slate-700">
+            Data Siswa & Peringkat
+        </h2>
+
+        <!-- BUTTON REFRESH -->
+        <button
+            id="btnRefresh"
+            class="flex items-center gap-2 bg-slate-100 hover:bg-slate-200
+                   text-slate-600 text-sm px-4 py-2 rounded-lg
+                   transition transform hover:-translate-y-0.5 hover:shadow"
+        >
+
+            <!-- ICON REFRESH -->
+            <svg xmlns="http://www.w3.org/2000/svg"
+                class="w-4 h-4"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor">
+
+                <path stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M4 4v5h.582M20 20v-5h-.581M5.418 9
+                       A7.962 7.962 0 0112 5c2.042 0 3.898.768
+                       5.292 2.029M18.582 15A7.962 7.962 0
+                       0112 19a7.962 7.962 0 01-5.292-2.029"/>
+            </svg>
+
+            Refresh
+
+        </button>
+
+    </div>
+
+
+    <!-- TABLE -->
+    <div class="overflow-x-auto">
+
+        <table class="w-full text-sm">
+
+            <!-- TABLE HEADER -->
+            <thead class="bg-slate-100 text-slate-600">
+
+                <tr>
+
+                    <th class="text-left px-5 py-3">PERINGKAT</th>
+                    <th class="text-left px-5 py-3">NAMA SISWA</th>
+                    <th class="text-left px-5 py-3">MATEMATIKA</th>
+                    <th class="text-left px-5 py-3">IPA</th>
+                    <th class="text-left px-5 py-3">B. INGGRIS</th>
+                    <th class="text-left px-5 py-3">RATA-RATA</th>
+                    <th class="text-left px-5 py-3">AKSI</th>
+
+                </tr>
+
+            </thead>
+
+
+            <!-- BODY -->
+            <tbody id="tabelSiswa" class="divide-y">
+
+                <!-- DATA  DIMASUKKAN OLEH JAVASCRIPT -->
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+<!-- WINDOW EDIT SISWA -->
+<div id="modalEdit"
+     class="fixed inset-0 bg-black/40 hidden flex items-center justify-center z-50">
+
+    <div class="bg-white rounded-xl shadow-lg w-[420px]">
+
+        <!-- HEADER -->
+        <div class="flex justify-between items-center px-5 py-4 border-b">
+
+            <div class="flex items-center gap-2 font-semibold text-slate-700">
+
+                <!-- ICON EDIT -->
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     class="w-5 h-5 text-blue-500"
+                     fill="none"
+                     viewBox="0 0 24 24"
+                     stroke="currentColor">
+
+                    <path stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M11 5h2M12 7v10m-6-6h12"/>
+
+                </svg>
+
+                Edit Nilai Siswa
+
+            </div>
+
+            <button id="btnCloseModal"
+                    class="text-slate-500 hover:text-slate-700">
+                ✕
+            </button>
+
+        </div>
+
+
+        <!-- BODY -->
+        <div class="p-5 space-y-4">
+
+            <!-- NAMA -->
+            <div>
+                <label class="text-xs text-slate-500">NAMA SISWA</label>
+                <input id="editNama"
+                       class="border rounded-lg p-2 w-full bg-slate-100"
+                       readonly>
+            </div>
+
+
+            <!-- MATEMATIKA -->
+            <div>
+                <label class="text-xs text-slate-500">MATEMATIKA</label>
+                <input id="editMtk"
+                       type="number"
+                       min="0"
+                       max="100"
+                       class="border rounded-lg p-2 w-full">
+            </div>
+
+
+            <!-- IPA -->
+            <div>
+                <label class="text-xs text-slate-500">IPA</label>
+                <input id="editIpa"
+                       type="number"
+                       min="0"
+                       max="100"
+                       class="border rounded-lg p-2 w-full">
+            </div>
+
+
+            <!-- INGGRIS -->
+            <div>
+                <label class="text-xs text-slate-500">BAHASA INGGRIS</label>
+                <input id="editInggris"
+                       type="number"
+                       min="0"
+                       max="100"
+                       class="border rounded-lg p-2 w-full">
+            </div>
+
+        </div>
+
+
+        <!-- FOOTER -->
+        <div class="flex justify-end gap-3 px-5 py-4 border-t">
+
+            <button id="btnBatalEdit"
+                    class="bg-slate-200 hover:bg-slate-300 px-4 py-2 rounded-lg">
+                Batal
+            </button>
+
+            <button id="btnUpdateEdit"
+                    disabled
+                    class="bg-slate-300 text-white px-4 py-2 rounded-lg cursor-not-allowed">
+
+                Update
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<script src="script.js"></script>
+
+</main>
+</body>
+
+
+</html>
